@@ -1,9 +1,17 @@
-# General Copilot instructions
+# Copilot instructions
 
-- Inspect relevant source, configuration, documentation, and tests before making changes. Derive the project stack and conventions from the repository rather than assuming them.
-- Make the smallest change that fully addresses the request, and preserve existing behavior and established patterns.
-- Use the repository's existing tools and commands. Run focused tests or checks for changed behavior, and clearly report checks that could not be run.
-- Keep changes type-safe and handle errors explicitly. Validate inputs and avoid silent fallbacks.
-- Do not add dependencies, change generated files, or modify unrelated code unless the task requires it.
-- Never expose credentials, tokens, or other secrets in code, logs, tests, or documentation.
-- If a missing requirement materially affects behavior or architecture, ask before choosing an approach.
+## Project context
+
+The README describes SQL queries for fleet-mode task orchestration and dependency-chain tracking. The repository currently contains no SQL, schema, sample data, or implementation beyond its README and these instructions.
+
+## Architecture and validation
+
+No build, test, or lint commands are configured. Do not assume a database engine or SQL dialect. For implementation tasks, first confirm the expected schema, dialect, and result shape from user-provided context. There is no repository test command; validate SQL only against a specified target engine or a provided schema.
+
+## Working guidance
+
+- Inspect repository files and task context before inferring requirements; do not invent tables or columns.
+- Make focused changes and keep examples consistent with their documented schema.
+- Report validation that could not be performed because no database or tooling is configured.
+- Avoid dependencies and unrelated files unless required.
+- Never expose credentials or other secrets. Ask when missing requirements affect query semantics.
